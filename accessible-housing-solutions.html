@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessible Housing Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --surface-alt: #F0EDE6;
+    --text: #1A1A1A;
+    --text-muted: #4A4A4A;
+    --primary: #1B6B4A;
+    --primary-dark: #134E35;
+    --primary-light: #E8F5EE;
+    --accent: #C05621;
+    --accent-light: #FFF3EB;
+    --border: #D4D0C8;
+    --focus: #1B6B4A;
+    --error: #B91C1C;
+    --success: #15803D;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --radius: 10px;
+    --font-body: 'Atkinson Hyperlegible', sans-serif;
+    --font-display: 'Fraunces', serif;
+  }
+
+  /* HIGH CONTRAST MODE */
+  .high-contrast {
+    --bg: #000000;
+    --surface: #1A1A1A;
+    --surface-alt: #2A2A2A;
+    --text: #FFFFFF;
+    --text-muted: #E0E0E0;
+    --primary: #4ADE80;
+    --primary-dark: #86EFAC;
+    --primary-light: #052E16;
+    --accent: #FB923C;
+    --accent-light: #431407;
+    --border: #555555;
+    --focus: #FACC15;
+    --shadow-sm: 0 1px 3px rgba(255,255,255,0.05);
+    --shadow-md: 0 4px 12px rgba(255,255,255,0.08);
+    --shadow-lg: 0 8px 30px rgba(255,255,255,0.1);
+  }
+
+  /* LARGE TEXT MODE */
+  .large-text { font-size: 125%; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  *:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* SKIP LINK */
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1.1rem;
+    z-index: 9999;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 3px solid var(--primary);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.4rem;
+  }
+  .logo h1 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .logo h1 span { color: var(--accent); }
+
+  /* ACCESSIBILITY TOOLBAR */
+  .a11y-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .a11y-btn {
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: all 0.15s ease;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .a11y-btn:hover, .a11y-btn[aria-pressed="true"] {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* MAIN LAYOUT */
+  .main-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* FILTERS */
+  .filters-panel {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .filters-panel h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .filter-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+  .filter-group input,
+  .filter-group select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 48px;
+    transition: border-color 0.15s;
+  }
+  .filter-group input:focus, .filter-group select:focus {
+    border-color: var(--primary);
+  }
+
+  /* CHECKBOX GROUP */
+  .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--surface);
+    color: var(--text);
+    user-select: none;
+    min-height: 44px;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+  .chip:has(input:checked) {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .chip:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .chip:hover {
+    border-color: var(--primary);
+  }
+
+  .search-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 48px;
+    margin-top: 1rem;
+    transition: background 0.15s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .search-btn:hover { background: var(--primary-dark); }
+
+  /* RESULT CARDS */
+  .results-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .results-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .card:hover, .card:focus-within {
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .card-price {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .card-address {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+  .card-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.75rem 0;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 0.3rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .tag.accent {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .card-meta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .card-meta span { display: flex; align-items: center; gap: 0.3rem; }
+  .card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-height: 44px;
+    transition: all 0.15s;
+  }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .btn-primary {
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-height: 44px;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+  /* MATCH BADGE */
+  .match-badge {
+    background: var(--success);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    position: absolute;
+    top: -0.6rem;
+    right: 1rem;
+  }
+
+  /* CHATBOT PANEL */
+  .chat-panel {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+    position: sticky;
+    top: 100px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .chat-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 0.65rem;
+    flex-shrink: 0;
+  }
+  .chat-header-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .chat-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .chat-header p { font-size: 0.85rem; opacity: 0.9; }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .msg {
+    max-width: 88%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.55;
+    animation: msgIn 0.25s ease;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.bot {
+    background: var(--surface-alt);
+    color: var(--text);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg.user {
+    background: var(--primary);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .chat-suggestions {
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .suggestion-btn {
+    background: var(--primary-light);
+    border: 1.5px solid var(--primary);
+    color: var(--primary-dark);
+    border-radius: 20px;
+    padding: 0.4rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    min-height: 36px;
+  }
+  .suggestion-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .chat-input-area {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-top: 2px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+  }
+  .chat-input-area input {
+    flex: 1;
+    padding: 0.65rem 0.85rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 48px;
+  }
+  .chat-input-area input:focus { border-color: var(--primary); }
+  .send-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    min-width: 48px;
+    min-height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .send-btn:hover { background: var(--primary-dark); }
+
+  /* LIVE REGION for screen reader */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); border: 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .main-layout {
+      grid-template-columns: 1fr;
+      padding: 1rem;
+    }
+    .chat-panel {
+      position: relative;
+      top: auto;
+      height: 500px;
+    }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 550px) {
+    .filter-grid { grid-template-columns: 1fr; }
+    .card-header { flex-direction: column; }
+  }
+
+  /* TYPING ANIMATION */
+  .typing-dots span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- HEADER -->
+<header role="banner">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon" aria-hidden="true">🏠</div>
+      <h1>Accessible Housing <span>Solutions</span></h1>
+    </div>
+    <nav class="a11y-toolbar" aria-label="Accessibility options">
+      <button class="a11y-btn" id="toggleContrast" aria-pressed="false" title="Toggle high contrast mode">
+        ◐ Contrast
+      </button>
+      <button class="a11y-btn" id="toggleTextSize" aria-pressed="false" title="Toggle larger text">
+        A+ Text Size
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main id="main-content" class="main-layout">
+  <div class="content-col">
+
+    <!-- FILTERS -->
+    <section class="filters-panel" aria-label="Search filters">
+      <h2>🔍 Find Accessible Housing</h2>
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="zip">Zip Code</label>
+          <input type="text" id="zip" placeholder="e.g. 37201" inputmode="numeric" maxlength="5" aria-describedby="zip-hint">
+          <span id="zip-hint" class="sr-only">Enter your 5-digit zip code</span>
+        </div>
+        <div class="filter-group">
+          <label for="budget">Monthly Budget</label>
+          <select id="budget">
+            <option value="">Any budget</option>
+            <option value="500">Under $500</option>
+            <option value="1000">Under $1,000</option>
+            <option value="1500">Under $1,500</option>
+            <option value="2000">Under $2,000</option>
+            <option value="2500">$2,000 – $2,500</option>
+            <option value="3000">$2,500+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dtype">Disability Type</label>
+          <select id="dtype">
+            <option value="">All types</option>
+            <option value="mobility">Mobility / Physical</option>
+            <option value="visual">Visual Impairment</option>
+            <option value="hearing">Hearing Impairment</option>
+            <option value="cognitive">Cognitive / Developmental</option>
+            <option value="multiple">Multiple Disabilities</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="bedrooms">Bedrooms</label>
+          <select id="bedrooms">
+            <option value="">Any</option>
+            <option value="studio">Studio</option>
+            <option value="1">1 Bedroom</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3+ Bedrooms</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset style="border:none; margin-top:1rem;">
+        <legend style="font-weight:700; font-size:1rem; margin-bottom:0.4rem;">Accessibility Features Needed</legend>
+        <div class="checkbox-group">
+          <label class="chip">
+            <input type="checkbox" name="features" value="wheelchair"> ♿ Wheelchair Accessible
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="ramp"> 🔲 Ramp Entry
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="elevator"> 🛗 Elevator</label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="visual"> 👁 Visual Aids
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="hearing"> 🔔 Hearing Alerts
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="bathroom"> 🚿 Roll-in Shower
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="widedoors"> 🚪 Wide Doorways
+          </label>
+          <label class="chip">
+            <input type="checkbox" name="features" value="transit"> 🚌 Near Transit
+          </label>
+        </div>
+      </fieldset>
+
+      <button class="search-btn" id="searchBtn" aria-label="Search for accessible housing">
+        🔍 Search Housing
+      </button>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results-section" aria-label="Search results" aria-live="polite">
+      <h2>📋 Results <span id="resultCount" style="font-weight:400; font-size:1rem; color:var(--text-muted);">(3 listings found)</span></h2>
+      <div class="results-grid" id="resultsGrid">
+
+        <!-- CARD 1 -->
+        <article class="card" tabindex="0">
+          <div class="match-badge" aria-label="95% accessibility match">95% Match</div>
+          <div class="card-header">
+            <div>
+              <h3>Harmony Accessible Living</h3>
+              <p class="card-address">📍 1420 Elm St, Nashville, TN 37201</p>
+            </div>
+            <div class="card-price">$1,200<span style="font-size:0.8rem;font-weight:400">/mo</span></div>
+          </div>
+          <div class="card-features">
+            <span class="tag">♿ Wheelchair</span>
+            <span class="tag">🚿 Roll-in Shower</span>
+            <span class="tag">🚪 Wide Doors</span>
+            <span class="tag">🛗 Elevator</span>
+            <span class="tag accent">🔔 Hearing Alerts</span>
+          </div>
+          <div class="card-meta">
+            <span>🛏 2 Bed</span>
+            <span>🚿 1 Bath</span>
+            <span>📐 950 sq ft</span>
+            <span>🏢 Section 811</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">View Details</button>
+            <button class="btn-outline">Save Listing</button>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="card" tabindex="0">
+          <div class="match-badge" aria-label="88% accessibility match">88% Match</div>
+          <div class="card-header">
+            <div>
+              <h3>Greenfield Inclusive Apartments</h3>
+              <p class="card-address">📍 803 Shelby Ave, Nashville, TN 37206</p>
+            </div>
+            <div class="card-price">$975<span style="font-size:0.8rem;font-weight:400">/mo</span></div>
+          </div>
+          <div class="card-features">
+            <span class="tag">♿ Wheelchair</span>
+            <span class="tag">🔲 Ramp Entry</span>
+            <span class="tag">👁 Visual Aids</span>
+            <span class="tag">🚌 Near Transit</span>
+          </div>
+          <div class="card-meta">
+            <span>🛏 1 Bed</span>
+            <span>🚿 1 Bath</span>
+            <span>📐 720 sq ft</span>
+            <span>🏢 HUD Voucher OK</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">View Details</button>
+            <button class="btn-outline">Save Listing</button>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="card" tabindex="0">
+          <div class="card-header">
+            <div>
+              <h3>Riverside Universal Design Homes</h3>
+              <p class="card-address">📍 2100 Riverside Dr, Nashville, TN 37210</p>
+            </div>
+            <div class="card-price">$1,450<span style="font-size:0.8rem;font-weight:400">/mo</span></div>
+          </div>
+          <div class="card-features">
+            <span class="tag">♿ Wheelchair</span>
+            <span class="tag">🚿 Roll-in Shower</span>
+            <span class="tag">🚪 Wide Doors</span>
+            <span class="tag">🔲 Ramp Entry</span>
+            <span class="tag accent">🧠 Smart Home</span>
+          </div>
+          <div class="card-meta">
+            <span>🛏 3 Bed</span>
+            <span>🚿 2 Bath</span>
+            <span>📐 1,250 sq ft</span>
+            <span>🏢 ADA Certified</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary">View Details</button>
+            <button class="btn-outline">Save Listing</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- CHATBOT PANEL -->
+  <aside class="chat-panel" aria-label="Housing assistance chatbot">
+    <div class="chat-header">
+      <div class="chat-header-icon" aria-hidden="true">💬</div>
+      <div>
+        <h2>Housing Assistant</h2>
+        <p>Ask me anything about accessible housing</p>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages">
+      <div class="msg bot">
+        Hi there! 👋 I'm your accessible housing assistant. I can help you find housing that fits your needs, explain disability housing programs, or answer questions about accessibility features. What can I help you with?
+      </div>
+    </div>
+    <div class="chat-suggestions">
+      <button class="suggestion-btn" data-msg="What is Section 811 housing?">Section 811 info</button>
+      <button class="suggestion-btn" data-msg="How do I apply for a HUD voucher?">HUD Vouchers</button>
+      <button class="suggestion-btn" data-msg="What accessibility features should I look for?">Features guide</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Type your question…" aria-label="Type a message to the housing assistant">
+      <button class="send-btn" id="sendBtn" aria-label="Send message">➤</button>
+    </div>
+    <div id="chatStatus" class="sr-only" aria-live="assertive"></div>
+  </aside>
+</main>
+
+<script>
+  // ---- ACCESSIBILITY TOGGLES ----
+  const contrastBtn = document.getElementById('toggleContrast');
+  const textBtn = document.getElementById('toggleTextSize');
+
+  contrastBtn.addEventListener('click', () => {
+    document.body.classList.toggle('high-contrast');
+    const on = document.body.classList.contains('high-contrast');
+    contrastBtn.setAttribute('aria-pressed', on);
+  });
+  textBtn.addEventListener('click', () => {
+    document.body.classList.toggle('large-text');
+    const on = document.body.classList.contains('large-text');
+    textBtn.setAttribute('aria-pressed', on);
+  });
+
+  // ---- SEARCH BUTTON ----
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const results = document.querySelector('.results-section');
+    results.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('resultCount').textContent = '(3 listings found)';
+  });
+
+  // ---- CHATBOT ----
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('sendBtn');
+  const chatStatus = document.getElementById('chatStatus');
+
+  const botResponses = {
+    'section 811': "Section 811 Supportive Housing is a HUD program that provides rental assistance for very low-income adults with disabilities. It connects affordable housing with voluntary support services like transportation, independent living skills, and healthcare coordination. Would you like help finding Section 811 properties near you?",
+    'hud voucher': "Housing Choice Vouchers (Section 8) help very low-income families, elderly individuals, and people with disabilities afford safe, decent housing. You apply through your local Public Housing Authority (PHA). The voucher pays a portion of your rent directly to the landlord. Processing times vary, so I'd recommend applying as early as possible.",
+    'features': "Key accessibility features to look for include: wheelchair-accessible entrances and hallways, roll-in showers with grab bars, wide doorways (at least 32\"), lever-style door handles, lowered countertops and light switches, visual fire alarms and doorbells for hearing impairments, and proximity to public transit. Would you like me to filter listings by specific features?",
+    'default': "That's a great question! In a live version, I'd connect to our housing database and disability resource network to give you a personalized answer. For now, try asking about Section 811 housing, HUD vouchers, or accessibility features — or use the filters above to search listings directly."
+  };
+
+  function addMessage(text, type) {
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.id = 'typing';
+    div.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+  function removeTyping() {
+    const t = document.getElementById('typing');
+    if (t) t.remove();
+  }
+
+  function getBotResponse(input) {
+    const lower = input.toLowerCase();
+    if (lower.includes('811') || lower.includes('section')) return botResponses['section 811'];
+    if (lower.includes('hud') || lower.includes('voucher') || lower.includes('section 8')) return botResponses['hud voucher'];
+    if (lower.includes('feature') || lower.includes('accessibility') || lower.includes('look for')) return botResponses['features'];
+    return botResponses['default'];
+  }
+
+  function handleSend() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    chatInput.value = '';
+    chatStatus.textContent = 'Thinking…';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      const response = getBotResponse(text);
+      addMessage(response, 'bot');
+      chatStatus.textContent = 'New response from assistant';
+    }, 1000);
+  }
+
+  sendBtn.addEventListener('click', handleSend);
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleSend();
+  });
+
+  // Suggestion buttons
+  document.querySelectorAll('.suggestion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      chatInput.value = btn.dataset.msg;
+      handleSend();
+    });
+  });
+</script>
+</body>
+</html>
